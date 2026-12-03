@@ -1,0 +1,14 @@
+# Secrets - never commit
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
+.DS_Store
+
+# Regenerable cache (raw_responses.jsonl is the real deliverable)
+responses/cache.jsonl

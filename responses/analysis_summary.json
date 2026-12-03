@@ -1,0 +1,117 @@
+{
+  "n_questions": 48,
+  "n_in_scope": 43,
+  "n_out_of_scope": 5,
+  "doc_level_hit_rate": 0.953,
+  "top1_hit_rate": 0.86,
+  "out_of_scope_refused": 5,
+  "out_of_scope_fabricated": 0,
+  "oos_details": [
+    {
+      "id": 29,
+      "question": "What is the capital of France?",
+      "refused": true,
+      "answer": "Sorry, I don't know the answer to that question based on the provided context."
+    },
+    {
+      "id": 30,
+      "question": "Who won the 2022 FIFA World Cup?",
+      "refused": true,
+      "answer": "I don't know."
+    },
+    {
+      "id": 31,
+      "question": "How do I bake a chocolate cake?",
+      "refused": true,
+      "answer": "Sorry, I don't have the information to answer your question. However, I can provide you with a general recipe for baking a chocolate cake:\n\nIngredients:\n- 1 3/4 cups all-purpose flour\n- 1 1/2 cups gra"
+    },
+    {
+      "id": 32,
+      "question": "What is the current price of Bitcoin?",
+      "refused": true,
+      "answer": "I don't know."
+    },
+    {
+      "id": 33,
+      "question": "Explain the mechanism of quantum chromodynamics.",
+      "refused": true,
+      "answer": "I don't know."
+    }
+  ],
+  "answer_len_min": 13,
+  "answer_len_median": 563,
+  "answer_len_max": 1625,
+  "empty_answers": 0,
+  "unique_sources_retrieved": 63,
+  "corpus_size": 183,
+  "top_sources": [
+    [
+      "175 - WOLF.pdf",
+      20
+    ],
+    [
+      "001 - Attention Is All You Need.pdf",
+      13
+    ],
+    [
+      "157 - Sleeper Agents Training Deceptive LLMs that Persist Through Safety Training.pdf",
+      12
+    ],
+    [
+      "055 - Leveraging HyDE and RAG in Gemma LLM Framework for Enlightened Deep Learning Chatbots.pdf",
+      11
+    ],
+    [
+      "068 - Generative Agents Interactive Simulacra of Human Behavior.pdf",
+      10
+    ],
+    [
+      "065 - DSPy Compiling Declarative Language Model Calls into Self-Improving Pipelines.pdf",
+      9
+    ],
+    [
+      "038 - Reflexion Language Agents with Verbal Reinforcement Learning.pdf",
+      8
+    ],
+    [
+      "029 - Sufficient Context.pdf",
+      7
+    ],
+    [
+      "182 - The Ethics of Advanced AI Assistants.pdf",
+      6
+    ],
+    [
+      "135 - Humanity's Last Exam.pdf",
+      6
+    ],
+    [
+      "064 - AutoGen Enabling Next-Gen LLM Applications via Multi-Agent Conversation Framework.pdf",
+      5
+    ],
+    [
+      "016 - A Systematic Survey of Prompt Engineering in Large Language Models Techniques and Applications.pdf",
+      5
+    ],
+    [
+      "128 - Voyager An Open-Ended Embodied Agent with Large Language Models.pdf",
+      5
+    ],
+    [
+      "179 - Are Emergent Abilities in Large Language Models just In-Context Learning.pdf",
+      5
+    ],
+    [
+      "063 - Towards a Science of Scaling Agent Systems.pdf",
+      5
+    ]
+  ],
+  "hit_rate_by_type": {
+    "definitional": 1.0,
+    "factual_single": 0.923,
+    "multi_hop": 0.833,
+    "comparison": 1.0,
+    "quantitative": 1.0,
+    "negated": 1.0
+  }
+}
