@@ -12,3 +12,6 @@ venv/
 
 # Regenerable cache (raw_responses.jsonl is the real deliverable)
 responses/cache.jsonl
+
+# Report is submitted separately (not in the public repo)
+report/
