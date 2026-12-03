@@ -24,9 +24,9 @@ rag-evaluation/
 │   ├── query_endpoint.py    # query the endpoint + cache responses
 │   ├── collect_responses.py # query both routes for all test questions
 │   ├── run_ragas.py         # Ragas metric computation
-│   └── system_tests.py      # latency / errors / consistency / coverage
+│   ├── system_tests.py      # latency / errors / consistency / coverage
+│   └── analyze_results.py   # local retrieval/refusal/coverage analysis
 └── responses/
-    ├── cache.jsonl          # persistent cache (never re-request the endpoint)
     └── raw_responses.jsonl  # raw endpoint responses for all test questions
 ```
 
@@ -71,7 +71,6 @@ This writes `responses/raw_responses.jsonl` and caches every response in
 ```bash
 python code/run_ragas.py                # small judge model (Gemma 26B)
 python code/run_ragas.py --model large  # large judge model (GPT OSS 120B)
-python code/run_ragas.py --out-of-scope # also judge the out-of-scope questions
 ```
 
 Output: `responses/ragas_results.csv` / `.json` (scores per question + per type).
@@ -83,6 +82,7 @@ python code/system_tests.py latency      # median + p95 latency
 python code/system_tests.py errors       # error handling (bad key, bad JSON, ...)
 python code/system_tests.py consistency  # same question asked 3 times
 python code/system_tests.py coverage     # which source docs were retrieved
+python code/analyze_results.py           # local analysis (hit rate, refusal, coverage)
 ```
 
 ## Notes on API usage rules

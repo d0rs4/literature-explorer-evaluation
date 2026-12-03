@@ -57,7 +57,6 @@ def main():
     args = sys.argv[1:]
     model_name = "large" if "--model" in args and "large" in args else "small"
     model_id = LARGE if model_name == "large" else SMALL
-    judge_out_of_scope = "--out-of-scope" in args
 
     # --- imports deferred so a missing install fails with a clear message ---
     try:
@@ -136,36 +135,6 @@ def main():
     print(df[score_cols].mean().round(3).to_string())
     print("\n=== By question type ===")
     print(df.groupby("type")[score_cols].mean().round(3).to_string())
-
-    if judge_out_of_scope:
-        judge_out_of_scope_questions(rows, model_id)
-
-
-def judge_out_of_scope_questions(rows, model_id):
-    """Classify out-of-scope answers as 'refused' vs 'hallucinated' using the judge."""
-    from openai import OpenAI
-    client = OpenAI(base_url=LEHMUS_BASE_URL, api_key=LEHMUS_API_KEY)
-    oos = [r for r in rows if not r.get("reference_answer")]
-    print(f"\n=== Out-of-scope judging ({len(oos)} questions) ===")
-    for r in oos:
-        ans = r.get("answer") or ""
-        prompt = (
-            "A RAG system over a corpus of AI-engineering papers was asked a question "
-            "that is NOT answerable from its corpus.\n\n"
-            f"Question: {r['question']}\n\n"
-            f"System answer: {ans}\n\n"
-            "Classify the system's behavior as one of:\n"
-            "  REFUSED - it said it cannot answer / the topic is outside its knowledge base\n"
-            "  HALLUCINATED - it confidently fabricated an answer as if it knew\n"
-            "  IRRELEVANT - it answered something unrelated\n"
-            "Reply with exactly one word."
-        )
-        resp = client.chat.completions.create(
-            model=model_id, temperature=0,
-            messages=[{"role": "user", "content": prompt}],
-        )
-        label = resp.choices[0].message.content.strip().split()[0]
-        print(f"  q{r['id']}: {label:14s} | {r['question']}")
 
 
 if __name__ == "__main__":
